@@ -157,6 +157,18 @@ ENV/
 env.bak/
 venv.bak/
 
+# === Завдання 2: семантичний пошук (не комітити дані/секрети/артефакти) ===
+# Сирий датасет arXiv (~4.9 ГБ)
+arxiv-metadata-oai-snapshot.json
+arxiv.zip
+# Згенеровані артефакти
+data/
+embeddings/
+*.parquet
+*.npy
+# Тимчасові термінальні виводи прогону (для складання README)
+.run_outputs/
+
 # Spyder project settings
 .spyderproject
 .spyproject
