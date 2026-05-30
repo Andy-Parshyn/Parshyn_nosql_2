@@ -10,7 +10,6 @@
 (cosine / dot / L2), дві стратегії чанкування довгих анотацій і гібридний пошук
 із ранговим злиттям.
 
-> Запити та приклади наводяться англійською (як у тексті завдання), пояснення — українською.
 
 ### Стратифікована вибірка 10 000 статей
 
@@ -33,12 +32,7 @@ cs.AI 314, cs.RO 304), де фільтр A (`cs.LG` ∧ `year ≥ 2021`) дає 
 ├── .env.example               # шаблон без секрету
 ├── .gitignore                 # ігнорує дані, ембеддинги, секрети, сирий дамп
 ├── requirements.txt           # пін-версії залежностей (Python 3.12, NumPy < 2)
-├── SPEC.md                    # внутрішній контракт команди (імена, шляхи, схеми)
 ├── arxiv-metadata-oai-snapshot.json   # сирий дамп arXiv (~4.9 ГБ, JSONL; у .gitignore)
-├── data/
-│   └── arxiv_subset.parquet   # підмножина 10 000 статей (генерує крок 01)
-├── embeddings/
-│   └── embeddings.npy         # матриця ембеддингів (N, 768) float32 (крок 02)
 ├── scripts/
 │   ├── 01_prepare_data.py     # JSONL → очищена підмножина → parquet
 │   ├── 02_embed.py            # SPECTER2 (CLS pooling) → нормалізовані вектори → .npy
@@ -137,10 +131,6 @@ cs.AI 314, cs.RO 304), де фільтр A (`cs.LG` ∧ `year ≥ 2021`) дає 
 осмисленіші сусідства, ніж загальна MiniLM. Додаткові переваги: вища вимірність (768 проти 384) краще
 розділяє близькі наукові теми, а навчання від SciBERT означає кращу обізнаність із науковою термінологією.
 
-> Технічна заувага (з `SPEC.md`): SPECTER2 навчений із **CLS pooling**, а `SentenceTransformer("allenai/specter2_base")`
-> мовчки бере MEAN pooling. Тому модель будуємо явно з `models.Pooling(..., pooling_mode_cls_token=True)`,
-> інакше якість тихо просідає. Це підтверджує і код у картці моделі: ембеддинг беруть як
-> `output.last_hidden_state[:, 0, :]` — тобто перший (`[CLS]`) токен.
 
 Джерела: [allenai/specter2_base](https://huggingface.co/allenai/specter2_base), [allenai/specter2](https://huggingface.co/allenai/specter2), [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 
@@ -816,4 +806,4 @@ BM25-індекс готовий: 10000 документів.
 - `arxiv-metadata-oai-snapshot.json` — сирий дамп arXiv (~4.9 ГБ).
 
 Для відтворення середовища у репозиторії лишаються лише код (`scripts/`), `requirements.txt`,
-`.env.example` (шаблон без ключа), `SPEC.md` і цей `README.md`.
+`.env.example` (шаблон без ключа), і цей `README.md`.
